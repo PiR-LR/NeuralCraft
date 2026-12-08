@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="72" height="72" viewBox="0 0 72 72" fill="none" role="img" aria-labelledby="titre">
+<title id="titre">Symbole NeuralCraft</title>
+<defs>
+<linearGradient id="nc-trace-gradient" gradientUnits="userSpaceOnUse" x1="21" y1="75" x2="79" y2="23"><stop offset="0%" stop-color="#29b88d"/><stop offset="32%" stop-color="#6ce8bc"/><stop offset="53%" stop-color="#43dabe"/><stop offset="72%" stop-color="#2abcca"/><stop offset="100%" stop-color="#8cdcf4"/></linearGradient>
+<linearGradient id="nc-edge-gradient" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#f0fff8" stop-opacity=".85"/><stop offset="48%" stop-color="#baffea" stop-opacity=".46"/><stop offset="100%" stop-color="#c5f3ff" stop-opacity=".75"/></linearGradient>
+</defs>
+<g transform="translate(-14 -14)">
+<path d="M25 75 L25 25 L75 75 L75 25" stroke="url(#nc-trace-gradient)" stroke-width="3.8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M25 75 L25 25 L75 75 L75 25" stroke="url(#nc-edge-gradient)" stroke-width=".95" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="25" cy="75" r="4.55" fill="#071522" stroke="#5fe1ae" stroke-width="1.9"/>
+<circle cx="25" cy="25" r="4.55" fill="#071522" stroke="#acffda" stroke-width="1.9"/>
+<circle cx="75" cy="75" r="4.55" fill="#071522" stroke="#4bdecf" stroke-width="1.9"/>
+<circle cx="75" cy="25" r="4.55" fill="#071522" stroke="#a2e8ff" stroke-width="1.9"/>
+<circle cx="50" cy="50" r="2.35" fill="#071522" stroke="#a8e8d8" stroke-width=".8"/>
+</g>
+</svg>

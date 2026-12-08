@@ -4,16 +4,27 @@ interface Props {
   class?: string;
   id?: string;
   autoplay?: boolean;
+  gradient?: boolean;
 }
 
 const {
   class: className = "w-12 h-12",
   id = "hero-logo-svg",
   autoplay = true,
+  gradient = false,
 } = Astro.props;
 
 const safeId = id.replace(/[^a-zA-Z0-9_-]/g, "") || "hero-logo-svg";
 const gradientId = `${safeId}-energy-gradient`;
+const traceGradientId = `${safeId}-trace-gradient`;
+const edgeGradientId = `${safeId}-edge-gradient`;
+const trace = "M25 75 L25 25 L75 75 L75 25";
+const terminals = [
+  { x: 25, y: 75, color: "#5fe1ae" },
+  { x: 25, y: 25, color: "#acffda" },
+  { x: 75, y: 75, color: "#4bdecf" },
+  { x: 75, y: 25, color: "#a2e8ff" },
+];
 ---
 
 <div
@@ -35,33 +46,54 @@ const gradientId = `${safeId}-energy-gradient`;
     class="w-full h-full transition-transform duration-300 relative z-10"
     data-logo-svg
     data-autoplay={autoplay ? "true" : "false"}
+    data-gradient={gradient ? "true" : undefined}
     style="overflow: visible;"
   >
     <defs>
+      {gradient && (
+        <>
+          <linearGradient id={traceGradientId} gradientUnits="userSpaceOnUse" x1="21" y1="75" x2="79" y2="23">
+            <stop offset="0%" stop-color="#29b88d" />
+            <stop offset="32%" stop-color="#6ce8bc" />
+            <stop offset="53%" stop-color="#43dabe" />
+            <stop offset="72%" stop-color="#2abcca" />
+            <stop offset="100%" stop-color="#8cdcf4" />
+          </linearGradient>
+          <linearGradient id={edgeGradientId} x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stop-color="#f0fff8" stop-opacity=".85" />
+            <stop offset="48%" stop-color="#baffea" stop-opacity=".46" />
+            <stop offset="100%" stop-color="#c5f3ff" stop-opacity=".75" />
+          </linearGradient>
+        </>
+      )}
       <linearGradient id={gradientId} x1="0%" y1="100%" x2="100%" y2="0%">
         <stop offset="0%" stop-color="#34d399" />
-        <stop offset="50%" stop-color="#2dd4bf" />
-        <stop offset="100%" stop-color="#22d3ee" />
+        <stop offset="50%" stop-color={gradient ? "#f2fff9" : "#2dd4bf"} />
+        <stop offset="100%" stop-color={gradient ? "#8de5e7" : "#22d3ee"} />
       </linearGradient>
     </defs>
 
     <!-- Tracé principal du N -->
     <path
       data-logo-line
-      d="M25 75 L25 25 L75 75 L75 25"
-      stroke="currentColor"
-      stroke-width="4.5"
+      d={trace}
+      stroke={gradient ? `url(#${traceGradientId})` : "currentColor"}
+      stroke-width={gradient ? "3.8" : "4.5"}
       stroke-linecap="round"
       stroke-linejoin="round"
       class="text-emerald-400"
     ></path>
+    {gradient && (
+      <path data-logo-edge d={trace} stroke={`url(#${edgeGradientId})`}
+        stroke-width=".95" stroke-linecap="round" stroke-linejoin="round"></path>
+    )}
 
     <!-- Flux énergétique (comète) -->
     <path
       data-logo-energy
-      d="M25 75 L25 25 L75 75 L75 25"
+      d={trace}
       stroke={`url(#${gradientId})`}
-      stroke-width="5.5"
+      stroke-width={gradient ? "2.5" : "5.5"}
       stroke-linecap="round"
       stroke-linejoin="round"
       class="pointer-events-none opacity-0"
@@ -70,7 +102,7 @@ const gradientId = `${safeId}-energy-gradient`;
 
     <!-- Ondes de choc (burst) -->
     <circle data-logo-shockwave cx="50" cy="50" r="5" stroke="#34d399" stroke-width="2" fill="none" opacity="0"></circle>
-    <circle data-logo-shockwave cx="50" cy="50" r="5" stroke="#2dd4bf" stroke-width="1.5" fill="none" opacity="0"></circle>
+    <circle data-logo-shockwave cx="50" cy="50" r="5" stroke={gradient ? "#8de5e7" : "#2dd4bf"} stroke-width="1.5" fill="none" opacity="0"></circle>
 
     <!-- Ondes d'impact nœuds -->
     <circle data-logo-wave cx="25" cy="75" r="8" stroke="currentColor" stroke-width="1.5" class="text-emerald-400 pointer-events-none"></circle>
@@ -79,16 +111,24 @@ const gradientId = `${safeId}-energy-gradient`;
     <circle data-logo-wave cx="75" cy="25" r="8" stroke="currentColor" stroke-width="1.5" class="text-emerald-400 pointer-events-none"></circle>
 
     <!-- Nœuds physiques -->
-    <circle data-logo-node cx="25" cy="75" r="5" fill="#0F172A" stroke="currentColor" stroke-width="2.5" class="text-emerald-400"></circle>
-    <circle data-logo-node cx="25" cy="25" r="5" fill="#0F172A" stroke="currentColor" stroke-width="2.5" class="text-emerald-400"></circle>
-    <circle data-logo-node cx="75" cy="75" r="5" fill="#0F172A" stroke="currentColor" stroke-width="2.5" class="text-emerald-400"></circle>
-    <circle data-logo-node cx="75" cy="25" r="5" fill="#0F172A" stroke="currentColor" stroke-width="2.5" class="text-emerald-400"></circle>
+    {terminals.map(({ x, y, color }) => (
+      <circle data-logo-node cx={x} cy={y} r={gradient ? "4.55" : "5"}
+        fill={gradient ? "#071522" : "#0F172A"} stroke="currentColor"
+        stroke-width={gradient ? "1.9" : "2.5"} class="text-emerald-400"
+        style={gradient ? `color:${color}` : undefined}></circle>
+    ))}
 
     <!-- Halo du cœur -->
-    <circle data-logo-halo cx="50" cy="50" r="12" fill="#34d399" opacity="0" class="pointer-events-none"></circle>
+    {!gradient && (
+      <circle data-logo-halo cx="50" cy="50" r="12" fill="#34d399"
+        opacity="0" class="pointer-events-none"></circle>
+    )}
 
     <!-- Cœur central -->
-    <circle data-logo-core cx="50" cy="50" r="4" class="fill-emerald-400"></circle>
+    <circle data-logo-core cx="50" cy="50" r={gradient ? "2.35" : "4"}
+      fill={gradient ? "#071522" : undefined}
+      stroke={gradient ? "#a8e8d8" : undefined} stroke-width={gradient ? ".8" : undefined}
+      class={gradient ? undefined : "fill-emerald-400"}></circle>
   </svg>
 </div>
 
@@ -99,6 +139,11 @@ const gradientId = `${safeId}-energy-gradient`;
   [data-neuralcraft-logo] [data-logo-energy] {
     mix-blend-mode: screen;
   }
+  [data-gradient] [data-logo-line] {
+    filter: drop-shadow(0 0 2px #56e3bf88) drop-shadow(0 0 8px #2dd4bf59);
+  }
+  [data-gradient] [data-logo-node] { filter: drop-shadow(0 0 3px currentColor); }
+  [data-gradient] [data-logo-core] { filter: none; }
 </style>
 
 <script>
@@ -206,6 +251,8 @@ const gradientId = `${safeId}-energy-gradient`;
     const particleSys = canvas ? new ParticleSystem(canvas) : null;
 
     const line = svg.querySelector<SVGPathElement>("[data-logo-line]");
+    const decorativeEdge = svg.querySelector<SVGPathElement>("[data-logo-edge]");
+    const tracePaths = [line, decorativeEdge].filter(Boolean) as SVGPathElement[];
     const energy = svg.querySelector<SVGPathElement>("[data-logo-energy]");
     const waves = Array.from(svg.querySelectorAll<SVGCircleElement>("[data-logo-wave]"));
     const nodes = Array.from(svg.querySelectorAll<SVGCircleElement>("[data-logo-node]"));
@@ -213,9 +260,11 @@ const gradientId = `${safeId}-energy-gradient`;
     const halo = svg.querySelector<SVGCircleElement>("[data-logo-halo]");
     const shockwaves = Array.from(svg.querySelectorAll<SVGCircleElement>("[data-logo-shockwave]"));
 
-    const targets = [line, energy, ...waves, ...nodes, core, halo, ...shockwaves].filter(Boolean) as Element[];
+    const targets = [...tracePaths, energy, ...waves, ...nodes, core, halo, ...shockwaves].filter(Boolean) as Element[];
     const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     const lineLength = line ? line.getTotalLength() : 200;
+    const energyRatio = svg.dataset.gradient === "true" ? 0.12 : 0.18;
+    const energyDash = `${lineLength * energyRatio} ${lineLength * (1 - energyRatio)}`;
 
     let entrance: any = null;
     let burst: any = null;
@@ -251,7 +300,9 @@ const gradientId = `${safeId}-energy-gradient`;
       const rect = canvas.getBoundingClientRect();
       const scaleX = rect.width / 100;
       const scaleY = rect.height / 100;
-      const colors = ["#34d399", "#2dd4bf", "#22d3ee"];
+      const colors = svg.dataset.gradient === "true"
+        ? ["#93f3af", "#34d399", "#67d5f4"]
+        : ["#34d399", "#2dd4bf", "#22d3ee"];
       nodePositions.forEach((pos) => {
         const color = colors[Math.floor(Math.random() * colors.length)];
         particleSys.emit(pos.x * scaleX, pos.y * scaleY, count, color, speed);
@@ -309,7 +360,7 @@ const gradientId = `${safeId}-energy-gradient`;
       }
       if (energy) {
         anime.set(energy, {
-          strokeDasharray: `${lineLength * 0.18} ${lineLength * 0.82}`,
+          strokeDasharray: energyDash,
           strokeDashoffset: lineLength,
           opacity: 0,
         });
@@ -330,8 +381,8 @@ const gradientId = `${safeId}-energy-gradient`;
     };
 
     const setAssembled = () => {
-      if (line) anime.set(line, { strokeDasharray: lineLength, strokeDashoffset: 0, opacity: 1 });
-      if (energy) anime.set(energy, { opacity: 0, strokeDasharray: `${lineLength * 0.18} ${lineLength * 0.82}`, strokeDashoffset: lineLength });
+      if (line) anime.set(tracePaths, { strokeDasharray: lineLength, strokeDashoffset: 0, opacity: 1 });
+      if (energy) anime.set(energy, { opacity: 0, strokeDasharray: energyDash, strokeDashoffset: lineLength });
       anime.set(nodes, { opacity: 1, scale: 1, translateX: 0, translateY: 0 });
       anime.set(waves, { opacity: 0, scale: 0.4 });
       anime.set(shockwaves, { opacity: 0, scale: 1 });
@@ -351,8 +402,8 @@ const gradientId = `${safeId}-energy-gradient`;
       if (burst) burst.pause();
       anime.remove(targets);
 
-      if (line) anime.set(line, { strokeDasharray: lineLength, strokeDashoffset: lineLength, opacity: 1 });
-      if (energy) anime.set(energy, { opacity: 0, strokeDasharray: `${lineLength * 0.18} ${lineLength * 0.82}`, strokeDashoffset: lineLength });
+      if (line) anime.set(tracePaths, { strokeDasharray: lineLength, strokeDashoffset: lineLength, opacity: 1 });
+      if (energy) anime.set(energy, { opacity: 0, strokeDasharray: energyDash, strokeDashoffset: lineLength });
       anime.set(nodes, { opacity: 0, scale: 0, translateY: -60 });
       anime.set(waves, { opacity: 0, scale: 0.4 });
       anime.set(shockwaves, { opacity: 0, scale: 1 });
@@ -367,7 +418,7 @@ const gradientId = `${safeId}-energy-gradient`;
       });
 
       entrance.add({
-        targets: line,
+        targets: tracePaths,
         strokeDashoffset: [lineLength, 0],
         duration: 1300,
         easing: "easeInOutQuart",
@@ -401,7 +452,7 @@ const gradientId = `${safeId}-energy-gradient`;
         easing: "easeOutElastic(1, .6)",
       }, 1200);
 
-      entrance.add({
+      if (halo) entrance.add({
         targets: halo,
         opacity: [0, 0.12],
         scale: [0.3, 1],
@@ -435,7 +486,7 @@ const gradientId = `${safeId}-energy-gradient`;
         easing: "easeOutQuad",
       }, 0);
 
-      burst.add({
+      if (halo) burst.add({
         targets: halo,
         opacity: [0.1, 0.45],
         scale: [1, 1.8],
@@ -460,7 +511,7 @@ const gradientId = `${safeId}-energy-gradient`;
       });
 
       burst.add({
-        targets: line,
+        targets: tracePaths,
         strokeDashoffset: [0, lineLength],
         duration: 450,
         easing: "easeInQuad",
@@ -484,7 +535,7 @@ const gradientId = `${safeId}-energy-gradient`;
       }, 200);
 
       burst.add({
-        targets: line,
+        targets: tracePaths,
         strokeDashoffset: [lineLength, 0],
         duration: 650,
         easing: "easeOutQuart",
@@ -518,7 +569,7 @@ const gradientId = `${safeId}-energy-gradient`;
         easing: "easeOutElastic(1, .7)",
       }, 1150);
 
-      burst.add({
+      if (halo) burst.add({
         targets: halo,
         opacity: [0, 0.12],
         scale: [0.5, 1],

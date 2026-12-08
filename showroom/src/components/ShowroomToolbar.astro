@@ -27,7 +27,7 @@ const legacyPaletteIds = ['craie', 'ardoise', 'argile'];
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@700;800&display=swap" rel="stylesheet" />
     <header class="showroom" data-vitrine={current} aria-label="Showroom NeuralCraft">
       <a class="studio-brand" href={neuralCraftUrl} aria-label="NeuralCraft, retour au site">
-        <span class="studio-logo" aria-hidden="true"><Logo id="showroom-neuralcraft-logo" autoplay={false} /></span>
+        <span class="studio-logo" aria-hidden="true"><Logo id="showroom-neuralcraft-logo" gradient autoplay={false} /></span>
         <span class="brand-lockup">
           <span class="brand-name">Neural<span>Craft</span></span>
           <span class="brand-context">Showroom</span>
@@ -140,7 +140,6 @@ const legacyPaletteIds = ['craie', 'ardoise', 'argile'];
   .studio-logo :global([data-neuralcraft-logo]) { position: relative; width: 100%; height: 100%; }
   .studio-logo :global(canvas) { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
   .studio-logo :global(svg) { position: relative; display: block; width: 100%; height: 100%; }
-  .studio-logo :global([data-logo-core]) { fill: var(--nc-emerald); }
   .studio-return { display: inline-flex; gap: .45rem; align-items: center; align-self: center; justify-self: end; padding: .38rem .55rem .38rem .7rem; border: 1px solid #34d3994d; border-radius: .65rem; background: #10b98119; font: 800 .69rem/1 'Plus Jakarta Sans',system-ui,sans-serif; transition: background .2s,border-color .2s; }
   .showroom .studio-return { color: #6ee7b7; }
   .studio-return:hover { background: #10b98133; border-color: var(--nc-emerald); }

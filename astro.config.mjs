@@ -6,7 +6,12 @@ import sitemap from '@astrojs/sitemap';
 // https://astro.build/config
 export default defineConfig({
   site: 'https://neuralcraft.fr', // ← adapte à ton vrai domaine
-  integrations: [sitemap({ filter: (page) => !new URL(page).pathname.startsWith("/demos/") })],
+  integrations: [sitemap({
+    filter: (page) => {
+      const { pathname } = new URL(page);
+      return !pathname.startsWith('/demos/') && pathname.replace(/\/$/, '') !== '/projets';
+    },
+  })],
   vite: {
     plugins: [tailwindcss()]
   }
