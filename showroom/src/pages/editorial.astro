@@ -1,0 +1,356 @@
+---
+import ShowroomToolbar from '../components/ShowroomToolbar.astro';
+import { photo } from '../data/inspirations';
+
+const building = 'photo-1487958449943-2429e8be8625';
+const projects = [
+  {
+    id: 'halles',
+    title: 'Les Halles ouvertes',
+    type: 'Réhabilitation',
+    image: 'photo-1511818966892-d7d671e672a2',
+    alt: 'Façade contemporaine composée de lignes et de volumes géométriques',
+    lead: 'Transformer un bâtiment fermé sur lui-même en un lieu que l’on peut traverser, habiter et partager.',
+    detail: 'Le projet s’appuie sur la structure existante. De nouvelles traversées relient les rues adjacentes, tandis que le rez-de-chaussée accueille des usages qui changent au fil de la journée.',
+  },
+  {
+    id: 'passage',
+    title: 'Le Passage commun',
+    type: 'Équipement public',
+    image: 'photo-1486406146926-c627a92ad1ab',
+    alt: 'Jeu de lignes verticales sur les façades vitrées de bâtiments',
+    lead: 'Donner un seuil commun à plusieurs équipements et retrouver un chemin à travers le quartier.',
+    detail: 'Le projet réunit des accès dispersés autour d’un passage lisible. Il prolonge l’espace public jusqu’aux entrées et ménage des lieux pour s’arrêter.',
+  },
+];
+const contact = 'mailto:contact@neuralcraft.fr?subject=Mon%20projet%20de%20site%20vitrine';
+---
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content="Visitez Marge, une vitrine éditoriale imaginée par NeuralCraft pour un studio d’architecture fictif." />
+    <title>Marge — Studio d’architecture · Démo NeuralCraft</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Archivo+Narrow:wght@600;700&family=DM+Sans:wght@400;600;700&family=Newsreader:opsz,wght@6..72,400;6..72,500&display=swap" rel="stylesheet" />
+  </head>
+  <body>
+    <a class="skip" href="#contenu">Aller au contenu</a>
+    <ShowroomToolbar current="editorial" />
+    <header class="frame site-nav">
+      <a class="signature" href="#contenu" aria-label="Marge, accueil">m<span>.</span></a>
+      <nav aria-label="Navigation principale">
+        <a href="#projets">Projets</a>
+        <a href="#studio">Studio</a>
+        <a href="#contact">Contact ↗</a>
+      </nav>
+    </header>
+
+    <main id="contenu">
+      <section class="frame opening" aria-labelledby="titre">
+        <div class="mastline">
+          <h1 id="titre">MARGE<span>.</span></h1>
+          <div class="mastnote">
+            <p class="category">Studio d’architecture</p>
+            <p>Nous transformons des bâtiments existants et dessinons des lieux ouverts sur la ville.</p>
+          </div>
+        </div>
+        <figure class="cover">
+          <img
+            src={photo(building, 1600)}
+            srcset={`${photo(building, 800)} 800w, ${photo(building, 1600)} 1600w, ${photo(building, 2200)} 2200w`}
+            sizes="(max-width: 720px) calc(100vw - 32px), 86vw"
+            width="1600" height="1000"
+            alt="Architecture blanche aux volumes sculpturaux, photographiée depuis la rue"
+            fetchpriority="high"
+          />
+          <figcaption class="category">Étude de volumes et de lumière <a href="#projets">Voir les projets ↓</a></figcaption>
+        </figure>
+      </section>
+
+      <section class="folio" id="projets" aria-labelledby="titre-projets">
+      <div class="frame index">
+        <div class="index-heading">
+          <h2 id="titre-projets">Projets choisis</h2>
+          <nav aria-label="Index des projets">
+            {projects.map(({ id, title }) => <a href={`#${id}`} data-folio-link>{title} <span aria-hidden="true">→</span></a>)}
+          </nav>
+        </div>
+        <div class="folio-window">
+        <div class="folio-track">
+        {projects.map((project) => (
+          <article id={project.id}>
+            <figure>
+              <img src={photo(project.image, 1200)} alt={project.alt} width="1200" height="900" loading="lazy" decoding="async" />
+            </figure>
+            <div class="article-text">
+              <p class="category">{project.type}</p>
+              <h3>{project.title}</h3>
+              <p>{project.lead}</p>
+              <details>
+                <summary>Lire le projet</summary>
+                <p>{project.detail}</p>
+              </details>
+            </div>
+          </article>
+        ))}
+        </div>
+        </div>
+        <div class="folio-progress" aria-hidden="true"></div>
+      </div>
+      </section>
+
+      <section class="studio" id="studio">
+        <div class="frame studio-grid">
+          <p class="category">Le studio</p>
+          <h2>Construire avec ce qui est déjà là.</h2>
+          <div>
+            <p>Marge intervient sur des lieux qui ont une histoire. Nous commençons par observer ce qu’ils permettent déjà, puis nous dessinons ce qui peut les rendre plus ouverts, plus utiles ou plus agréables à vivre.</p>
+            <p>Nous accompagnons les projets de l’étude de faisabilité au chantier.</p>
+          </div>
+        </div>
+      </section>
+
+      <footer class="frame end" id="contact">
+        <div>
+          <p class="category">Un projet de site vitrine ?</p>
+          <h2>Parlons-en.</h2>
+          <a class="contact-link" href={contact}>Écrire à NeuralCraft ↗</a>
+        </div>
+        <div class="credits">
+          <p>Studio fictif · Démo conçue par NeuralCraft</p>
+          <a href="#contenu">Retour en haut ↑</a>
+        </div>
+      </footer>
+    </main>
+  </body>
+</html>
+
+<script>
+  const folio = document.querySelector<HTMLElement>('.folio')!;
+  const scene = folio.querySelector<HTMLElement>('.index')!;
+  const viewport = folio.querySelector<HTMLElement>('.folio-window')!;
+  const track = folio.querySelector<HTMLElement>('.folio-track')!;
+  const projects = Array.from(track.querySelectorAll<HTMLElement>('article'));
+  const links = Array.from(folio.querySelectorAll<HTMLAnchorElement>('[data-folio-link]'));
+  const desktop = matchMedia('(min-width: 860px) and (prefers-reduced-motion: no-preference)');
+  let travel = 0;
+  let distance = 0;
+  let position = 0;
+  let frame = 0;
+
+  function stickyTop() {
+    return Number.parseFloat(getComputedStyle(scene).top) || 0;
+  }
+
+  function update() {
+    frame = 0;
+    if (folio.hasAttribute('data-pinned')) {
+      const progress = Math.min(1, Math.max(0, (stickyTop() - folio.getBoundingClientRect().top) / distance));
+      position = travel * progress;
+      track.style.setProperty('--shift', -position + 'px');
+      folio.style.setProperty('--folio-progress', String(progress));
+    } else {
+      position = viewport.scrollLeft;
+    }
+
+    links.forEach((link, index) => {
+      const next = projects[index + 1];
+      const current = position >= projects[index].offsetLeft - 1
+        && (!next || position < Math.min(next.offsetLeft, travel) - 1);
+      if (current || (index === projects.length - 1 && position >= travel - 1)) {
+        link.setAttribute('aria-current', 'location');
+      } else {
+        link.removeAttribute('aria-current');
+      }
+    });
+  }
+
+  function schedule() {
+    if (!frame) frame = requestAnimationFrame(update);
+  }
+
+  function measure() {
+    travel = Math.max(0, track.scrollWidth - viewport.clientWidth);
+    distance = Math.max(260, travel * .88);
+    const toolbarHeight = document.querySelector('.showroom')?.getBoundingClientRect().height ?? 68;
+    const fits = scene.offsetHeight + toolbarHeight + 20 <= innerHeight;
+    folio.toggleAttribute('data-pinned', desktop.matches && fits && travel > 0);
+    folio.style.setProperty('--folio-distance', distance + 'px');
+    schedule();
+  }
+
+  function showProject(project: HTMLElement, behavior: ScrollBehavior = 'smooth') {
+    if (!folio.hasAttribute('data-pinned') || !travel) return;
+    const fraction = Math.min(project.offsetLeft, travel) / travel;
+    const top = window.scrollY + folio.getBoundingClientRect().top - stickyTop() + fraction * distance;
+    window.scrollTo({ top, behavior });
+  }
+
+  links.forEach((link, index) => {
+    link.addEventListener('click', (event) => {
+      if (!folio.hasAttribute('data-pinned') || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+      event.preventDefault();
+      history.pushState(history.state, '', link.hash);
+      showProject(projects[index]);
+    });
+  });
+
+  track.addEventListener('focusin', (event) => {
+    const project = (event.target as HTMLElement).closest<HTMLElement>('article');
+    if (project && (project.offsetLeft + project.offsetWidth > position + viewport.clientWidth + 1 || project.offsetLeft < position - 1)) {
+      showProject(project, 'instant');
+    }
+  });
+
+  function restoreProject() {
+    const project = projects.find(({ id }) => '#' + id === location.hash);
+    if (project) showProject(project, 'instant');
+  }
+
+  window.addEventListener('scroll', schedule, { passive: true });
+  viewport.addEventListener('scroll', schedule, { passive: true });
+  window.addEventListener('resize', measure);
+  window.addEventListener('popstate', restoreProject);
+  desktop.addEventListener('change', measure);
+  new ResizeObserver(measure).observe(scene);
+  measure();
+  if (location.hash) void document.fonts.ready.then(() => { measure(); restoreProject(); });
+</script>
+
+<style>
+  :global(*) { box-sizing: border-box; }
+  :global(html) { scroll-behavior: smooth; scroll-padding-top: calc(var(--toolbar-height, 68px) + 1rem); }
+  :global(body) {
+    --paper: #f5f6f2; --ink: #191d2c; --accent: #2448dd; --feature: #e1e8fb;
+    --blueprint: #cedaf8; --plan-line: #2448dd2e; --field: #1b2b68; --field-ink: #f5f7ff;
+    --line: color-mix(in srgb,var(--ink) 35%,transparent); --surface: var(--feature); --light-accent: #bbccff;
+    margin: 0; background: var(--paper); color: var(--ink);
+    font: 1.15rem/1.53 'Newsreader', Georgia, serif;
+  }
+  :global(body[data-palette="encre-citron"]) {
+    --paper: #21221b; --ink: #f5f5e8; --accent: #e1ee87; --feature: #34372d; --light-accent: #e1ee87;
+    --blueprint: #444935; --plan-line: #e1ee8740; --field: #34381d; --field-ink: #f9faec;
+  }
+  :global(body[data-palette="brique"]) {
+    --paper: #f8ece5; --ink: #352020; --accent: #9b2f3b; --feature: #edd2cd; --light-accent: #ffc0c5;
+    --blueprint: #e7b9b5; --plan-line: #9b2f3b38; --field: #591f2a; --field-ink: #fff2ec;
+  }
+  .frame { width: min(91rem, calc(100% - 2 * clamp(1rem, 5vw, 5.2rem))); margin-inline: auto; }
+  .skip { position: fixed; z-index: 20; top: .5rem; left: .5rem; translate: 0 -160%; background: var(--paper); padding: .5rem 1rem; }
+  .skip:focus { translate: 0; }
+  a { color: inherit; text-underline-offset: .18em; }
+  a:focus-visible, summary:focus-visible { outline: 2px solid var(--accent); outline-offset: .25rem; }
+  p, figure, h1, h2, h3 { margin: 0; }
+  .site-nav, .category, .index nav, summary, .credits, .contact-link { font: 600 .78rem/1.4 'DM Sans',system-ui,sans-serif; }
+  .site-nav { display: flex; align-items: center; justify-content: space-between; gap: .75rem; min-height: 3.8rem; border-bottom: 1px solid var(--ink); }
+  .site-nav nav { display: flex; flex-wrap: wrap; gap: .4rem clamp(.8rem,3vw,2.4rem); }
+  .signature { font: 700 2.4rem/.9 'Archivo Narrow',sans-serif; letter-spacing: -.08em; }
+  .signature span, h1 span { color: var(--accent); }
+  .site-nav a, .index nav a { text-decoration: none; }
+  .site-nav a:hover, .index nav a:hover { text-decoration: underline; }
+
+  main { overflow: clip; }
+  .opening { position: relative; isolation: isolate; }
+  .opening::before {
+    content: '';
+    position: absolute;
+    z-index: -1;
+    inset: 3.6rem -9vw 2.8rem 54%;
+    background:
+      repeating-linear-gradient(90deg, transparent 0 42px, var(--plan-line) 42px 43px, transparent 43px 86px),
+      linear-gradient(155deg,var(--feature) 0%,var(--blueprint) 100%);
+  }
+  .opening::after {
+    content: '';
+    position: absolute;
+    z-index: -1;
+    inset: auto -4.5vw 2.8rem 70%;
+    height: clamp(6rem,20vw,19rem);
+    background: var(--accent);
+    clip-path: polygon(18% 0,100% 0,100% 100%,0 100%);
+  }
+  .mastline { display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 1fr); align-items: end; gap: 1.75rem; padding: 1rem 0 1.3rem; }
+  h1, h2 { font-family: 'Archivo Narrow',sans-serif; font-weight: 700; }
+  h1 { font-size: clamp(6rem, 17.5vw, 17.5rem); line-height: .78; letter-spacing: -.055em; }
+  .mastnote { padding-block: .9rem .25rem; border-top: 1px solid var(--ink); }
+  .category { text-transform: uppercase; letter-spacing: .12em; }
+  .mastnote p + p { margin-top: .55rem; line-height: 1.3; max-width: 25ch; }
+  .cover img, article img { display: block; width: 100%; height: auto; object-fit: cover; background: var(--feature); }
+  .cover img { width: 94%; aspect-ratio: 2.45 / 1; object-position: center 54%; }
+  .cover figcaption { display: flex; justify-content: space-between; gap: 1rem; border-bottom: 1px solid var(--ink); padding: .65rem 0; }
+
+  .folio { margin-block: clamp(3rem, 8vw, 7rem); }
+  .index { position: relative; }
+  .index-heading { display: flex; align-items: end; justify-content: space-between; flex-wrap: wrap; gap: .8rem 2rem; padding-bottom: .85rem; border-bottom: 1px solid var(--ink); }
+  h2 { font-size: clamp(3rem, 7.5vw, 8rem); line-height: .84; letter-spacing: -.04em; }
+  .index nav { display: flex; gap: .55rem 1.5rem; flex-wrap: wrap; }
+  .index nav a[aria-current] { color: var(--accent); text-decoration: underline; }
+  .folio-window { overflow-x: auto; overscroll-behavior-inline: contain; scroll-snap-type: x mandatory; scrollbar-color: var(--accent) var(--feature); }
+  .folio-track { position: relative; display: grid; grid-auto-flow: column; grid-auto-columns: 90%; gap: clamp(1.25rem,4vw,4rem); }
+  .index article { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); align-items: center; gap: clamp(1.25rem, 4vw, 3.5rem); padding-block: clamp(1.1rem, 3vw, 2.6rem); isolation: isolate; scroll-snap-align: start; }
+  .index article + article { grid-template-columns: minmax(0,1fr) minmax(0,1.5fr); }
+  .index article + article figure { grid-column: 2; grid-row: 1; }
+  .index article + article .article-text { grid-column: 1; grid-row: 1; }
+  article figure { position: relative; margin: 0 clamp(.5rem,2.4vw,2rem) clamp(.5rem,2.4vw,2rem) 0; }
+  article figure::before {
+    content: '';
+    position: absolute;
+    z-index: -1;
+    inset: 16% calc(-1 * clamp(.5rem,2.4vw,2rem)) calc(-1 * clamp(.5rem,2.4vw,2rem)) 12%;
+    background:
+      repeating-linear-gradient(0deg,transparent 0 17px,var(--plan-line) 17px 18px),
+      var(--feature);
+  }
+  .index article + article figure { margin-right: 0; margin-left: clamp(.5rem,2.4vw,2rem); }
+  .index article + article figure::before { inset-inline: calc(-1 * clamp(.5rem,2.4vw,2rem)) 14%; }
+  article img { aspect-ratio: 4 / 3; max-height: 48svh; }
+  .article-text .category { color: var(--accent); }
+  h3 { font: 500 clamp(2.4rem, 5vw, 5.5rem)/.87 'Newsreader',Georgia,serif; letter-spacing: -.045em; margin: .55rem 0 .85rem; }
+  details { margin-top: 1rem; border-top: 1px solid var(--line); padding-top: .75rem; }
+  details p { margin-top: .7rem; }
+  summary { cursor: pointer; color: var(--accent); }
+
+  .folio-progress { display: none; }
+  .folio[data-pinned]::after { content: ''; display: block; height: var(--folio-distance); }
+  .folio[data-pinned] .index { position: sticky; top: calc(var(--toolbar-height,68px) + 1rem); }
+  .folio[data-pinned] .folio-window { overflow: clip; }
+  .folio[data-pinned] .folio-track { transform: translateX(var(--shift,0)); }
+  .folio[data-pinned] .folio-progress { display: block; height: 2px; background: var(--feature); }
+  .folio[data-pinned] .folio-progress::before { content: ''; display: block; height: 100%; background: var(--accent); transform: scaleX(var(--folio-progress,0)); transform-origin: left; }
+
+  .studio {
+    color: var(--field-ink);
+    background:
+      linear-gradient(115deg,transparent 60%,#ffffff13 60% 82%,transparent 82%),
+      repeating-linear-gradient(90deg,transparent 0 11vw,#ffffff23 11vw calc(11vw + 1px)),
+      var(--field);
+    padding-block: clamp(3rem, 8vw, 7rem);
+  }
+  .studio-grid { display: grid; grid-template-columns: minmax(0,1.6fr) minmax(0,1fr); gap: 1.15rem clamp(1.5rem,5vw,5rem); }
+  .studio-grid .category { grid-column: 1/-1; }
+  .studio-grid div p + p { margin-top: .65rem; }
+  .end { display: flex; align-items: end; justify-content: space-between; flex-wrap: wrap; gap: 1.25rem; padding-block: clamp(3.2rem,7vw,6rem) 1.6rem; }
+  .end h2 { margin: .8rem 0 1rem; color: var(--accent); }
+  .credits { display: grid; gap: .25rem; }
+
+  @media (max-width: 720px) {
+    .mastline, .studio-grid, .index article, .index article + article { grid-template-columns: 1fr; }
+    .mastline { gap: .85rem; padding-top: 1.35rem; }
+    h1 { font-size: clamp(5.5rem, 22vw, 10.2rem); }
+    .cover img { aspect-ratio: 4 / 3; }
+    .cover figcaption { font-size: .64rem; }
+    .opening::before { inset-inline-start: 44%; }
+    .opening::after { inset-inline-start: 70%; }
+    .index article + article :is(figure,.article-text) { grid-column: auto; grid-row: auto; }
+    .folio-track { grid-auto-columns: 88%; }
+    article img { max-height: none; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    :global(html) { scroll-behavior: auto; }
+    .folio-window { overflow: visible; }
+    .folio-track { grid-auto-flow: row; grid-auto-columns: auto; }
+  }
+</style>

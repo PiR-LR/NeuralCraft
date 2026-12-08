@@ -1,0 +1,212 @@
+---
+import Logo from '../../../src/components/Logo.astro';
+import { photo } from '../data/inspirations';
+import { neuralCraftUrl } from '../site';
+
+interface Props { current: 'immersion' | 'editorial' | 'trame' }
+const { current } = Astro.props;
+const palettes = {
+  immersion: [
+    { id: 'calcaire', name: 'Calcaire', paper: '#f7f3e8', ink: '#1e2923', accent: '#41634f' },
+    { id: 'crepuscule', name: 'Crépuscule', paper: '#161d35', ink: '#eef2ff', accent: '#abc1ff' },
+    { id: 'terracotta', name: 'Terracotta', paper: '#fae9dd', ink: '#38261f', accent: '#9e422b' },
+  ],
+  editorial: [
+    { id: 'plan-bleu', name: 'Plan bleu', paper: '#f5f6f2', ink: '#191d2c', accent: '#2448dd' },
+    { id: 'encre-citron', name: 'Encre citron', paper: '#21221b', ink: '#f5f5e8', accent: '#e1ee87' },
+    { id: 'brique', name: 'Brique', paper: '#f8ece5', ink: '#352020', accent: '#9b2f3b' },
+  ],
+  trame: [
+    { id: 'cobalt-orange', name: 'Cobalt orange', paper: '#fff8e9', ink: '#2448dd', accent: '#ff682c' },
+    { id: 'acide', name: 'Acide', paper: '#172c27', ink: '#d3f25f', accent: '#aabaff' },
+    { id: 'risographie', name: 'Risographie', paper: '#ffecf6', ink: '#58258a', accent: '#ff6996' },
+  ],
+}[current];
+const legacyPaletteIds = ['craie', 'ardoise', 'argile'];
+---
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@700;800&display=swap" rel="stylesheet" />
+    <header class="showroom" data-vitrine={current} aria-label="Showroom NeuralCraft">
+      <a class="studio-brand" href={neuralCraftUrl} aria-label="NeuralCraft, retour au site">
+        <span class="studio-logo" aria-hidden="true"><Logo id="showroom-neuralcraft-logo" autoplay={false} /></span>
+        <span class="brand-lockup">
+          <span class="brand-name">Neural<span>Craft</span></span>
+          <span class="brand-context">Showroom</span>
+        </span>
+      </a>
+      <nav class="visual-controls" aria-label="Vitrines du showroom">
+        <a class="visual-option" href="/" data-visual-link aria-current={current === "immersion" ? "page" : undefined}>
+          <span class="visual-sample sample-immersive" aria-hidden="true">
+            <img src={photo("photo-1600607687939-ce8a6c25118c", 144)} alt="" width="68" height="42" />
+            <span>Habiter.</span>
+          </span>
+          <span>Immersion</span>
+        </a>
+        <a class="visual-option" href="/editorial/" data-visual-link aria-current={current === "editorial" ? "page" : undefined}>
+          <span class="visual-sample sample-editorial" aria-hidden="true">
+            <span>Marge.</span>
+            <img src={photo("photo-1487958449943-2429e8be8625", 144)} alt="" width="68" height="42" />
+          </span>
+          <span>Éditorial</span>
+        </a>
+        <a class="visual-option" href="/trame/" data-visual-link aria-current={current === "trame" ? "page" : undefined}>
+          <span class="visual-sample sample-trame" aria-hidden="true"><span>TRAME</span></span>
+          <span>TRAME</span>
+        </a>
+      </nav>
+      <div class="toolbar-end">
+        <div class="palettes" role="group" aria-label="Palette de couleurs">
+          <span data-palette-label aria-hidden="true">{palettes[0].name}</span>
+          {palettes.map(({ id, name, paper, ink, accent }, index) => (
+            <button type="button" class="swatch" data-palette={id}
+              data-palette-alias={legacyPaletteIds[index]}
+              aria-label={name} title={name} aria-pressed={index === 0 ? 'true' : 'false'}
+              style={`--chip-paper:${paper};--chip-ink:${ink};--chip-accent:${accent}`}></button>
+          ))}
+        </div>
+        <a class="studio-return" href={neuralCraftUrl} aria-label="Retour au studio NeuralCraft">
+        <span>Retour au studio</span><span class="return-arrow" aria-hidden="true">↗</span>
+        </a>
+      </div>
+    </header>
+
+<script>
+  const toolbar = document.querySelector<HTMLElement>('.showroom')!;
+  const palettes = Array.from(toolbar.querySelectorAll<HTMLButtonElement>('[data-palette]'));
+  const label = toolbar.querySelector<HTMLElement>('[data-palette-label]')!;
+  const storageKey = 'neuralcraft:palette:' + toolbar.dataset.vitrine;
+
+  function readPalette() {
+    try { return sessionStorage.getItem(storageKey); } catch { return null; }
+  }
+
+  function syncPalette() {
+    const requested = new URLSearchParams(location.search).get('palette') ?? readPalette();
+    const active = palettes.find((button) => button.dataset.palette === requested || button.dataset.paletteAlias === requested) ?? palettes[0];
+    document.body.dataset.palette = active.dataset.palette!;
+    label.textContent = active.getAttribute('aria-label');
+
+    palettes.forEach((button) => button.setAttribute('aria-pressed', String(button === active)));
+  }
+
+  palettes.forEach((button) => {
+    button.addEventListener('click', () => {
+      const url = new URL(location.href);
+      url.searchParams.set('palette', button.dataset.palette!);
+      history.replaceState(history.state, '', url);
+      try { sessionStorage.setItem(storageKey, button.dataset.palette!); } catch { /* La palette reste dans l’URL. */ }
+      syncPalette();
+    });
+  });
+
+  new ResizeObserver(() => {
+    document.documentElement.style.setProperty('--toolbar-height', toolbar.offsetHeight + 'px');
+  }).observe(toolbar);
+  window.addEventListener('popstate', syncPalette);
+  syncPalette();
+</script>
+
+<style>
+  .showroom, .showroom * { box-sizing: border-box; }
+  .showroom a { color: inherit; }
+  .showroom :is(a,button):focus-visible { outline: 2px solid var(--nc-emerald); outline-offset: -3px; }
+  .showroom {
+    --nc-emerald: #34d399;
+    --nc-light: #f1f5f9;
+    --nc-muted: #cbd5e1;
+    --nc-border: #1e293b;
+    position: sticky;
+    inset-block-start: 0;
+    z-index: 5;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+    align-items: stretch;
+    gap: clamp(.35rem, 1.5vw, 1.5rem);
+    padding-inline: clamp(1rem, 3vw, 3.25rem);
+    min-height: 4.25rem;
+    background: rgb(2 6 23 / .94);
+    backdrop-filter: blur(20px);
+    color: var(--nc-light);
+    border-bottom: 1px solid var(--nc-border);
+    font: .75rem/1.6 'Inter',system-ui,sans-serif;
+  }
+  .showroom a { text-decoration: none; }
+  .studio-brand { align-self: center; justify-self: start; display: flex; align-items: center; gap: .6rem; }
+  .brand-lockup { display: grid; gap: .14rem; }
+  .brand-name { font: 800 1.12rem/1.05 'Plus Jakarta Sans',system-ui,sans-serif; letter-spacing: -.04em; }
+  .brand-name > span { color: var(--nc-emerald); }
+  .brand-context { color: #94a3b8; font-size: .66rem; line-height: 1; }
+  .studio-logo { flex: 0 0 2rem; width: 2rem; height: 2rem; color: var(--nc-emerald); transition: transform .3s ease; }
+  .studio-brand:hover .studio-logo { transform: scale(1.1); }
+  .studio-logo :global([data-neuralcraft-logo]) { position: relative; width: 100%; height: 100%; }
+  .studio-logo :global(canvas) { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+  .studio-logo :global(svg) { position: relative; display: block; width: 100%; height: 100%; }
+  .studio-logo :global([data-logo-core]) { fill: var(--nc-emerald); }
+  .studio-return { display: inline-flex; gap: .45rem; align-items: center; align-self: center; justify-self: end; padding: .38rem .55rem .38rem .7rem; border: 1px solid #34d3994d; border-radius: .65rem; background: #10b98119; font: 800 .69rem/1 'Plus Jakarta Sans',system-ui,sans-serif; transition: background .2s,border-color .2s; }
+  .showroom .studio-return { color: #6ee7b7; }
+  .studio-return:hover { background: #10b98133; border-color: var(--nc-emerald); }
+  .toolbar-end, .palettes { display: flex; align-items: center; justify-content: flex-end; gap: .55rem; }
+  .toolbar-end { gap: clamp(.55rem,1.4vw,1.5rem); }
+  .palettes > span { color: #94a3b8; font-size: .68rem; white-space: nowrap; }
+  .swatch { display: grid; place-items: center; width: 1.5rem; height: 1.5rem; padding: 0; border: 1px solid transparent; border-radius: 50%; background: transparent; color: #fff; cursor: pointer; }
+  .swatch::before { content: ''; width: .96rem; height: .96rem; border-radius: 50%; background: linear-gradient(135deg,var(--chip-paper) 32%,var(--chip-ink) 32% 64%,var(--chip-accent) 64%); border: 1px solid #fff8; }
+  .swatch:is(:hover,[aria-pressed="true"]) { border-color: var(--nc-emerald); }
+  .return-arrow { display: grid; place-items: center; width: 1rem; height: 1rem; font-size: .85rem; }
+  .visual-controls { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); }
+  .visual-option {
+    display: flex;
+    position: relative;
+    align-items: center;
+    justify-content: flex-start;
+    gap: .65rem;
+    min-width: 8.6rem;
+    padding: .55rem .85rem;
+    background: transparent;
+    border: 0;
+    cursor: pointer;
+    font: 700 .77rem/1.1 'Plus Jakarta Sans',system-ui,sans-serif;
+    text-align: left;
+    letter-spacing: -.012em;
+    transition: color .2s,background .2s;
+  }
+  .showroom .visual-option { color: var(--nc-muted); }
+  .showroom .visual-option:hover { background: #1e293b70; color: var(--nc-emerald); }
+  .showroom .visual-option[aria-current="page"] { background: #10b9810c; color: var(--nc-emerald); }
+  .visual-option[aria-current="page"]::after { content: ''; position: absolute; inset: auto .85rem 0; height: 2px; border-radius: 2px; background: var(--nc-emerald); box-shadow: 0 0 8px #34d399b3; }
+  .visual-option:focus-visible { outline-offset: -4px; }
+  .visual-sample { position: relative; display: grid; flex: none; width: 3.35rem; aspect-ratio: 1.7; overflow: hidden; border: 1px solid #475569; border-radius: .25rem; background: #e2e8f0; color: #0f172a; font: 800 .48rem/1 'Plus Jakarta Sans',system-ui,sans-serif; }
+  .visual-sample img { display: block; width: 100%; height: 100%; object-fit: cover; }
+  .sample-immersive img { grid-area: 1 / 1; filter: brightness(.58); }
+  .sample-immersive span { grid-area: 1 / 1; z-index: 1; align-self: end; color: #fff; padding: .2rem; }
+  .sample-editorial { grid-template-columns: 1fr 1fr; align-items: center; }
+  .sample-editorial span { padding-left: .13rem; }
+  .sample-trame {
+    place-items: center;
+    background: linear-gradient(90deg,#2448dd55 1px,transparent 1px) 0 0 / 6px 6px,
+      linear-gradient(#2448dd55 1px,transparent 1px) 0 0 / 6px 6px,#fff8e9;
+    color: #141327;
+  }
+  .sample-trame span { padding: .2rem .15rem; background: #ff642f; border-radius: 45% 55% 60% 40%; }
+
+  @media (max-width: 860px) {
+    .showroom { min-height: 3.45rem; padding-inline: .65rem; grid-template-columns: auto 1fr; gap: .15rem .5rem; }
+    .visual-controls { grid-column: 1 / -1; grid-row: 2; justify-self: stretch; border-top: 1px solid var(--nc-border); }
+    .toolbar-end { grid-column: 2; grid-row: 1; padding-block: .35rem; }
+    .visual-option { min-width: 0; padding: .35rem .5rem; gap: .35rem; font-size: .69rem; }
+    .visual-sample { width: 2rem; font-size: .34rem; }
+    .studio-brand { gap: .35rem; }
+    .studio-logo { flex-basis: 1.7rem; width: 1.7rem; height: 1.7rem; }
+    .brand-name { font-size: .89rem; }
+    .brand-context { font-size: .59rem; }
+    .studio-return { padding: .32rem; }
+    .studio-return > span:first-child { display: none; }
+  }
+  @media (max-width: 1100px) { .palettes > span { display: none; } }
+  @media (max-width: 360px) {
+    .showroom { padding-inline: .4rem; }
+    .visual-option { padding-inline: .3rem; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .studio-logo, .studio-return, .visual-option { transition: none; }
+    .studio-brand:hover .studio-logo { transform: none; }
+  }
+</style>

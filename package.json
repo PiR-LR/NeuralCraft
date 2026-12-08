@@ -6,10 +6,13 @@
     "node": ">=22.12.0"
   },
   "scripts": {
-    "dev": "astro dev",
+    "dev": "astro dev --background",
     "build": "astro build",
     "preview": "astro preview",
-    "astro": "astro"
+    "astro": "astro",
+    "dev:showroom": "cd showroom && astro dev --background --port 4322",
+    "build:showroom": "cd showroom && astro build",
+    "astro:showroom": "cd showroom && astro"
   },
   "dependencies": {
     "@astrojs/sitemap": "^3.7.3",
