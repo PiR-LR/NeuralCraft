@@ -4,45 +4,45 @@ import Layout from '../layouts/Layout.astro';
 
 const pillars = [
   {
-    step: '01', title: 'Comprendre votre besoin', kicker: 'Partir de votre activité',
-    desc: 'Nous parlons de votre activité, de votre public et de ce que votre site doit permettre de faire. Cela aide à définir un projet utile et un périmètre clair.',
-    points: ['Un objectif défini ensemble', 'Des fonctionnalités utiles', 'Des choix expliqués simplement'],
+    step: '01', title: 'Un interlocuteur direct', kicker: 'Une relation simple',
+    desc: 'Je conçois et développe votre site. Vous échangez avec moi du premier rendez-vous à la mise en ligne.',
+    points: ['Des échanges aux étapes qui comptent', 'Un point clair sur ce qui avance', 'Vos retours pris en compte'],
   },
   {
-    step: '02', title: 'Soigner le résultat', kicker: 'Le fond et la forme',
-    desc: 'Je travaille le design, la lisibilité et la navigation pour que vos visiteurs comprennent votre offre et trouvent facilement ce qu’ils cherchent.',
-    points: ['Une identité visuelle cohérente', 'Des pages adaptées au mobile', 'Une attention portée au chargement'],
+    step: '02', title: 'Des choix expliqués', kicker: 'Design et fonctionnement',
+    desc: 'Je vous explique ce que chaque choix change pour vos visiteurs, de la navigation sur mobile aux fonctionnalités qu’ils utiliseront.',
+    points: ['Des pages faciles à lire et à parcourir', 'Un design adapté à votre activité', 'Des fonctions choisies pour leur usage'],
   },
   {
-    step: '03', title: 'Avancer ensemble', kicker: 'Un interlocuteur direct',
-    desc: 'Vous échangez directement avec moi et voyez le projet avancer. Nous faisons le point aux étapes clés avant la mise en ligne.',
-    points: ['Des présentations au fil du projet', 'Vos retours pris en compte', 'Une mise en ligne préparée ensemble'],
+    step: '03', title: 'Un site qui peut évoluer', kicker: 'Construire par étapes',
+    desc: 'Vous pouvez commencer avec une vitrine et ajouter une boutique, des réservations ou un outil de suivi quand le besoin se précise.',
+    points: ['Un périmètre adapté au départ', 'Des fonctions que l’on peut ajouter ensuite', 'Un suivi technique à définir ensemble'],
   },
 ];
 
 const process = [
   {
     num: '01',
-    title: 'Premier échange',
-    desc: 'Nous définissons vos besoins, les pages ou fonctionnalités à prévoir et le périmètre du projet.',
+    title: 'Cadrer ensemble',
+    desc: 'On définit à quoi doit servir le site, les pages et fonctions utiles et ce qui entre dans le devis.',
     icon: '<path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35M17 11a6 6 0 11-6-6 6 6 0 016 6z" />',
   },
   {
     num: '02',
-    title: 'Conception',
-    desc: 'Je vous propose une structure et une direction visuelle. Nous les ajustons ensemble.',
+    title: 'Valider la direction',
+    desc: 'Je propose une structure et une direction visuelle. Vous fournissez ou validez les textes et les photos, puis on ajuste ensemble.',
     icon: '<path stroke-linecap="round" stroke-linejoin="round" d="M9 12h6m-6 4h6M9 8h6M5 4h14a1 1 0 011 1v14a1 1 0 01-1 1H5a1 1 0 01-1-1V5a1 1 0 011-1z" />',
   },
   {
     num: '03',
-    title: 'Réalisation',
-    desc: 'Je développe le site et vous présente les avancées pour recueillir vos retours.',
+    title: 'Essayer le site',
+    desc: 'Vous voyez le site fonctionner avant sa publication. On vérifie les pages et les fonctionnalités ensemble, notamment sur mobile.',
     icon: '<path stroke-linecap="round" stroke-linejoin="round" d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4" />',
   },
   {
     num: '04',
-    title: 'Mise en ligne',
-    desc: 'Nous vérifions le résultat avant la publication et faisons le point sur la prise en main.',
+    title: 'Publier et préparer la suite',
+    desc: 'On prépare la mise en ligne et la prise en main. Si vous souhaitez me confier l’hébergement, le suivi ou des mises à jour, on définit ce qui est inclus.',
     icon: '<path stroke-linecap="round" stroke-linejoin="round" d="M12 19l9 2-9-18-9 18 9-2zm0 0v-8" />',
   },
 ];
@@ -50,7 +50,7 @@ const process = [
 
 <Layout
   title="Ma façon de travailler"
-  description="Des services web et applicatifs rapides, stables et développés en parfaite écoute de vos attentes."
+  description="Du premier échange à la mise en ligne de votre site, découvrez comment NeuralCraft travaille avec vous et prépare le suivi."
 >
   <!-- ═══ HERO : TITRE DECODE ═══ -->
   <section class="relative min-h-screen w-full flex flex-col items-center justify-center px-6 bg-slate-950 overflow-hidden">
@@ -71,9 +71,9 @@ const process = [
       </h1>
 
       <p class="text-slate-400 text-lg md:text-2xl max-w-2xl mx-auto leading-relaxed">
-        Je prends le temps de comprendre votre activité pour créer
-        <span class="text-emerald-400 font-semibold"> un site ou une application qui répond à vos besoins</span>.
-        Vous échangez directement avec moi à chaque étape.
+        Je conçois votre site avec vous,
+        <span class="text-emerald-400 font-semibold"> du premier échange à la mise en ligne</span>.
+        Vous savez à chaque étape ce que vous avez à préparer et ce que nous allons valider.
       </p>
     </div>
 
@@ -115,7 +115,7 @@ const process = [
             <span class="bg-gradient-to-r from-emerald-400 via-teal-300 to-cyan-400 bg-clip-text text-transparent">trois priorités.</span>
           </h2>
           <p class="text-slate-400 text-sm md:text-base leading-relaxed">
-            Comprendre votre besoin, soigner le résultat et vous tenir au courant.
+            Un interlocuteur direct, des choix expliqués et un site qui suit vos besoins.
           </p>
         </div>
 
@@ -163,11 +163,11 @@ const process = [
       <div class="text-center space-y-4 mb-16 md:mb-24 scroll-reveal">
         <span class="text-[11px] font-mono uppercase tracking-[0.3em] text-emerald-400">Méthode de travail</span>
         <h2 class="text-4xl md:text-6xl font-extrabold tracking-tighter">
-          Un accompagnement{" "}
-          <span class="bg-gradient-to-r from-emerald-400 via-teal-300 to-cyan-400 bg-clip-text text-transparent">transparent</span>
+          Du premier échange{" "}
+          <span class="bg-gradient-to-r from-emerald-400 via-teal-300 to-cyan-400 bg-clip-text text-transparent">à la mise en ligne</span>
         </h2>
         <p class="text-slate-400 text-base md:text-lg max-w-2xl mx-auto">
-          Vous savez ce qui est prévu et voyez le résultat prendre forme, étape par étape.
+          Ce que l’on décide ensemble, ce que vous validez et le suivi que l’on peut prévoir après la publication.
         </p>
       </div>
 

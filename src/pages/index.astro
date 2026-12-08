@@ -5,15 +5,15 @@ import Logo from "../components/Logo.astro";
 import { showroomUrl } from "../site";
 
 const highlights = [
-  { label: "Présenter votre activité", value: "Sites vitrines", sub: "Design soigné et contenu clair" },
-  { label: "Connecter vos utilisateurs", value: "Plateformes", sub: "Espaces membres et gestion de contenu" },
-  { label: "Faciliter votre travail", value: "Outils métier", sub: "Des fonctionnalités adaptées à vos usages" },
+  { label: "Présenter votre activité", value: "Sites vitrines", sub: "Vos services, vos informations et un moyen simple de vous joindre" },
+  { label: "Vendre ou prendre des réservations", value: "Boutiques et agendas", sub: "Catalogue, commande en ligne ou rendez-vous" },
+  { label: "Simplifier votre quotidien", value: "Outils sur mesure", sub: "Suivi de vos demandes, de vos clients ou de votre activité" },
 ];
 ---
 
 <Layout
-  title="Développement de Sites Web & Applications Sur-Mesure"
-  description="NeuralCraft conçoit des sites web et applications sur-mesure : design soigné, navigation claire et fonctionnalités adaptées à votre activité."
+  title="Sites web et outils sur mesure"
+  description="NeuralCraft crée des sites professionnels, des boutiques en ligne et des outils sur mesure pour les indépendants et les petites entreprises."
 >
   <!-- SLIDE 1 : HERO LOGO INTERACTIF -->
   <section
@@ -26,28 +26,29 @@ const highlights = [
         title="Découvrir mes services"
       >
         <div
-          class="absolute inset-0 bg-emerald-500/30 blur-3xl rounded-full opacity-60 group-hover:opacity-100 transition-opacity"
+          class="absolute inset-0 bg-emerald-500/15 blur-3xl rounded-full opacity-60 group-hover:opacity-100 transition-opacity"
         >
         </div>
         <Logo
           id="main-hero-svg"
+          gradient
           class="w-44 h-44 sm:w-56 sm:h-56 md:w-72 md:h-72 relative z-10 mx-auto group-hover:scale-105 transition-transform duration-300"
         />
       </button>
 
       <div class="text-center space-y-2 mt-3 z-10">
         <h1 class="text-2xl sm:text-3xl md:text-4xl font-extrabold tracking-tight">
-          Des solutions web pensées pour votre projet.
+          Des sites web qui évoluent avec votre activité.
         </h1>
         <p class="text-slate-400 font-mono text-xs uppercase tracking-widest">
-          Du site vitrine à l’application métier
+          Sites vitrines, boutiques et outils sur mesure
         </p>
         <p class="text-slate-300 text-base md:text-lg max-w-2xl mx-auto leading-relaxed pt-4">
-          Je conçois des expériences web sur mesure, adaptées à vos besoins et à vos utilisateurs.
+          Je conçois des sites et des outils web pour les indépendants, les artisans et les petites entreprises.
         </p>
         <div class="flex flex-col sm:flex-row items-center justify-center gap-4 pt-6">
           <a href={showroomUrl} class="btn-cyber-secondary">Explorer le showroom</a>
-          <button type="button" data-open-contact class="btn-cyber-primary cursor-pointer">Parler de votre projet</button>
+          <button type="button" data-open-contact class="btn-cyber-primary cursor-pointer">Prendre contact</button>
         </div>
       </div>
     </div>
@@ -83,24 +84,23 @@ const highlights = [
         <h2
           class="text-[11px] font-mono uppercase tracking-widest text-emerald-400"
         >
-          Création de sites et applications web
+          Ce que je peux créer pour vous
         </h2>
         <h3
           class="text-3xl sm:text-4xl md:text-6xl lg:text-7xl font-extrabold tracking-tighter leading-tight md:leading-none"
         >
-          Du web, pensé pour vous.<br class="hidden md:inline" />
+          Du premier site<br class="hidden md:inline" />
           <span
             class="bg-gradient-to-r from-emerald-400 via-teal-300 to-cyan-400 bg-clip-text text-transparent"
           >
-            Construit autour de votre besoin.
+            à l’outil dont vous avez besoin.
           </span>
         </h3>
         <p
           class="text-slate-300 text-sm md:text-xl max-w-3xl mx-auto font-normal leading-relaxed pt-2 px-2"
         >
-          Chaque projet part d’un besoin concret. Je choisis les outils adaptés à son usage,
-          à ses utilisateurs et à son évolution : un site vitrine, une plateforme
-          avec des fonctionnalités spécifiques ou une application métier.
+          Vous pouvez commencer avec un site qui présente votre activité, puis ajouter une boutique,
+          des réservations ou un outil de suivi au fil de vos besoins.
         </p>
       </div>
 
@@ -135,17 +135,17 @@ const highlights = [
         <span
           class="inline-block text-[10px] font-mono uppercase tracking-[0.25em] text-emerald-400/80 border border-emerald-500/20 rounded-full px-4 py-1.5 bg-emerald-500/5"
         >
-          Lancement de projet
+          Après la mise en ligne
         </span>
         <h3 class="text-4xl md:text-6xl font-extrabold tracking-tighter leading-none">
-  Un projet{" "}
+  Un site qui{" "}
   <span class="bg-gradient-to-r from-emerald-400 via-teal-300 to-cyan-400 bg-clip-text text-transparent">
-    web
+    grandit
   </span>
-  <br />en vue ?
+  <br />avec vous.
 </h3>
         <p class="text-slate-400 text-base max-w-md mx-auto leading-relaxed">
-          Présentez-moi votre activité et ce que vous souhaitez créer.
+          Si vous souhaitez me confier l’hébergement, le suivi technique ou de petites mises à jour, on définit ensemble ce qui est inclus.
         </p>
       </div>
 
@@ -169,7 +169,7 @@ const highlights = [
                 stroke-linejoin="round"
                 d="M13 10V3L4 14h7v7l9-11h-7z"></path>
             </svg>
-            <span>Démarrer un projet</span>
+            <span>Voir les services</span>
           </span>
         </a>
 
