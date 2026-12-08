@@ -1,5 +1,8 @@
 ---
-const sections=[{id:'immersion-top',label:'Nuance'},{id:'expertise',label:'Le studio'},{id:'projets',label:'Les projets'},{id:'contact',label:'Votre projet'}];
+import '../../styles/scroll-ruler.css';
+
+interface Props { sections?: { id: string; label: string }[] }
+const { sections = [{id:'immersion-top',label:'Nuance'},{id:'expertise',label:'Le studio'},{id:'projets',label:'Les projets'},{id:'contact',label:'Votre projet'}] } = Astro.props;
 ---
 <nav class="scroll-ruler" data-scroll-ruler aria-label="Carte de la page">
   <button class="ruler-toggle" type="button" data-ruler-toggle aria-expanded="false" aria-controls="ruler-map">Parcours</button>
