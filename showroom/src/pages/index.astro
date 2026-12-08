@@ -1,0 +1,56 @@
+---
+import { inspirations, photo } from '../data/inspirations';
+import { neuralCraftUrl } from '../site';
+---
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content="Explorez les concepts de sites vitrines de NeuralCraft et essayez leurs différentes mises en page." />
+    <title>Showroom · NeuralCraft</title>
+  </head>
+  <body>
+    <header>
+      <a href={neuralCraftUrl}>NeuralCraft</a>
+      <a href={neuralCraftUrl}>Retour au studio ↗</a>
+    </header>
+    <main>
+      <h1>Présenter votre activité.</h1>
+      <p>Explorez trois sites vitrines fictifs en plein écran. Vous pourrez changer de mise en page et de palette depuis chaque démo.</p>
+      <ul>
+        {inspirations.map((item) => (
+          <li>
+            <a href={`/demos/${item.id}/${item.directions[0].id}/`}>
+              <img src={photo(item.image, 900)} alt="" width="900" height="675" />
+              <span>{item.label}</span>
+              <strong>{item.brand} <span aria-hidden="true">↗</span></strong>
+            </a>
+          </li>
+        ))}
+      </ul>
+    </main>
+  </body>
+</html>
+
+<style>
+  :global(body) {
+    margin: 0;
+    background: #101914;
+    color: #f3f1e7;
+    font: 1rem/1.5 system-ui, sans-serif;
+  }
+  header, main { width: min(1120px, calc(100% - 3rem)); margin-inline: auto; }
+  header { display: flex; justify-content: space-between; gap: 1rem; padding-block: 1.5rem; border-bottom: 1px solid #536558; }
+  a { color: inherit; text-underline-offset: .3em; }
+  a:focus-visible { outline: 2px solid #b8e3ae; outline-offset: 5px; }
+  main { padding-block: clamp(2.5rem, 8vw, 6rem); }
+  h1 { margin: 0; font: 400 clamp(2.6rem, 7vw, 5.5rem)/1 Georgia, serif; letter-spacing: -.05em; }
+  p { max-width: 48ch; color: #c4d2c4; }
+  ul { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr)); gap: 1.25rem; padding: 0; margin: 2.5rem 0 0; list-style: none; }
+  li a { display: grid; gap: .35rem; text-decoration: none; }
+  img { width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: cover; background: #27382c; }
+  li a > span { color: #c4d2c4; font-size: .9rem; }
+  strong { display: flex; justify-content: space-between; font: 400 2rem Georgia, serif; }
+  li a:hover strong { text-decoration: underline; }
+</style>
