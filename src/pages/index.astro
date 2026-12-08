@@ -2,6 +2,7 @@
 // src/pages/index.astro
 import Layout from "../layouts/Layout.astro";
 import Logo from "../components/Logo.astro";
+import { showroomUrl } from "../site";
 
 const highlights = [
   { label: "Présenter votre activité", value: "Sites vitrines", sub: "Design soigné et contenu clair" },
@@ -45,7 +46,7 @@ const highlights = [
           Je conçois des expériences web sur mesure, adaptées à vos besoins et à vos utilisateurs.
         </p>
         <div class="flex flex-col sm:flex-row items-center justify-center gap-4 pt-6">
-          <a href="/projets" class="btn-cyber-secondary">Découvrir mes réalisations</a>
+          <a href={showroomUrl} class="btn-cyber-secondary">Explorer le showroom</a>
           <button type="button" data-open-contact class="btn-cyber-primary cursor-pointer">Parler de votre projet</button>
         </div>
       </div>
@@ -173,10 +174,10 @@ const highlights = [
         </a>
 
         <!-- Bouton secondaire : glass + border animée -->
-        <a href="/projets" class="btn-premium-secondary group">
+        <a href={showroomUrl} class="btn-premium-secondary group">
           <span class="btn-premium-secondary__border"></span>
           <span class="btn-premium-secondary__inner">
-            <span>Voir les réalisations</span>
+            <span>Explorer le showroom</span>
             <svg
               class="w-4 h-4 shrink-0 group-hover:translate-x-1 transition-transform"
               viewBox="0 0 24 24"

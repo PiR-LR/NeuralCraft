@@ -2,6 +2,7 @@
 // src/layouts/Layout.astro
 import Logo from '../components/Logo.astro';
 import ContactModal from '../components/ContactModal.astro';
+import { showroomUrl } from '../site';
 import { ClientRouter } from 'astro:transitions';
 import '../styles/global.css';
 
@@ -18,8 +19,6 @@ const {
 } = Astro.props;
 
 const currentPath = Astro.url.pathname;
-const showroomUrl = import.meta.env.PUBLIC_SHOWROOM_URL
-  || (import.meta.env.DEV ? 'http://localhost:4322/' : 'https://demo.neuralcraft.fr/');
 const canonicalURL = new URL(currentPath, Astro.site ?? 'https://neuralcraft.fr');
 const fullTitle = `${title} | NeuralCraft`;
 ---
@@ -59,7 +58,7 @@ const fullTitle = `${title} | NeuralCraft`;
   <!-- Typographies Google Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@700;800;900&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800;900&family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@700;800;900&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
 
   <ClientRouter />
 </head>
@@ -82,7 +81,7 @@ const fullTitle = `${title} | NeuralCraft`;
       </a>
 
       <!-- Navigation desktop -->
-      <nav class="hidden md:flex items-center gap-9 font-heading font-bold text-sm tracking-tight">
+      <nav class="hidden md:flex items-center gap-6 font-heading font-bold text-sm tracking-tight">
         <a href="/services" class={`hover:text-emerald-400 transition-all py-1 relative ${currentPath === '/services' ? 'text-emerald-400' : 'text-slate-300 hover:text-white'}`}>
           Services
           {currentPath === '/services' && <span class="absolute bottom-0 left-0 w-full h-[2px] bg-emerald-400 rounded-full shadow-[0_0_8px_#34d399]"></span>}
@@ -171,7 +170,7 @@ const fullTitle = `${title} | NeuralCraft`;
       </div>
 
       <!-- Nav secondaire -->
-      <nav class="flex items-center gap-6 text-xs text-slate-400">
+      <nav class="flex flex-wrap justify-center items-center gap-6 text-xs text-slate-400">
         <a href="/services" class="hover:text-emerald-400 transition-colors">Services</a>
         <a href="/projets"  class="hover:text-emerald-400 transition-colors">Réalisations</a>
         <a href={showroomUrl} class="hover:text-emerald-400 transition-colors">Showroom</a>
